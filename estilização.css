@@ -1,0 +1,12 @@
+img {
+    width: 250px; /* Tamanho fixo ideal pra convite */
+    max-width: 100%; /* Não estoura em celular pequeno */
+    height: auto; /* Mantém proporção */
+    border-radius: 15px;
+    border: 4px solid #ff69b4;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+    display: block; /* Centraliza melhor */
+    margin: 0 auto; /* Centraliza a imagem */
+}
+img:hover { transform: scale(1.05); }

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Detalhes do Aniversário</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        
+        body {
+            font-family: 'Pacifico', cursive, Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(to bottom, #FFC0CB, #FFB6C1);
+            padding: 10px;
+            margin: 0;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 100vw;
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #da70d6;
+            opacity: 0.7;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-100vh) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+        
+        .estrela {
+            position: absolute;
+            font-size: 25px;
+            animation: float 8s infinite ease-in-out;
+            opacity: 0.6;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(3deg); }
+            50% { transform: translateY(-6px) rotate(-3deg); }
+        }
+        
+        .info {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            max-width: 95%;
+            margin: 10px auto;
+            animation: pulse 3s infinite;
+            z-index: 10;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        
+        h1 {
+            font-size: 28px;
+            color: purple;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+            margin: 8px 0;
+        }
+        
+        p { 
+            font-size: 15px;
+            color: #333; 
+            margin: 8px 0; 
+        }
+        
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            margin: 10px 0;
+            font-size: 16px;
+            background: rgba(218, 112, 214, 0.2);
+            padding: 6px;
+            border-radius: 12px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+        
+        .mapa-btn, .whatsapp-link {
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            display: inline-block;
+            margin: 10px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            transition: all 0.3s;
+        }
+        .mapa-btn {
+            background: purple;
+            color: white;
+        }
+        .mapa-btn:hover {
+            background: #9932cc;
+            transform: translateY(-3px);
+        }
+        .whatsapp-link {
+            background: #25D366;
+            color: white;
+        }
+        .whatsapp-link:hover {
+            background: #128C7E;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Estrelinhas (menos) -->
+    <div class="estrela" style="left: 5%; top: 10%; animation-delay: 0s;">✨</div>
+    <div class="estrela" style="left: 85%; top: 15%; animation-delay: 1s;">⭐</div>
+    <div class="estrela" style="left: 50%; top: 5%; animation-delay: 2s;">🌟</div>
+    
+    <!-- Confetes (só 15) -->
+    <script>
+        for (let i = 0; i < 15; i++) {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.background = ['#da70d6', '#ff69b4', '#ffd700', '#ff1493'][Math.floor(Math.random()*4)];
+            confetti.style.animationDuration = 5 + Math.random() * 3 + 's';
+            confetti.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(confetti);
+        }
+    </script>
+    
+    <div class="info">
+        <h1>✨ Detalhes da Festa! ✨</h1>
+        <p>Venha comemorar comigo! 🥳</p>
+        
+        <ul>
+            <li>📅 <strong>Data:</strong> 06 de Dezembro de 2025</li>
+            <li>🕕 <strong>Horário:</strong> 19:30h </li>
+            <li>📍 <strong>Localização:</strong> Setor de Chácara Chapadinha - Brazlândia</li>
+        </ul>
+        
+        <p>Clique no botão abaixo para abrir no Google Maps e traçar a rota:</p>
+        <a href="https://maps.app.goo.gl/tZbLFLAB9D1EmG5h6" target="_blank" class="mapa-btn">
+            🗺️ Abrir no Google Maps
+        </a>
+        
+        <br><br>
+        <p>Confirme sua presença clicando abaixo:</p>
+        <a href="https://wa.me/5561998128348?text=Oi%2C%20vou%20na%20festa%20da%20Ana%20Laura%21" target="_blank" class="whatsapp-link">
+            📱 (61) 99812-8348 - Falar no WhatsApp
+        </a>
+        <p>Te espero lá! 🌟🥳🌟</p>
+    </div>
+</body>
+</html>
